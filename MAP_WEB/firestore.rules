@@ -1,0 +1,180 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function allowedUserDocExists() {
+      return exists(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email));
+    }
+
+    function allowedUserDoc() {
+      return get(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email));
+    }
+
+    function isAdminFromAllowedUsers() {
+      return isSignedIn()
+        && allowedUserDocExists()
+        && allowedUserDoc().data.isAdmin == true;
+    }
+
+    function hasPerm(key) {
+      return isSignedIn()
+        && allowedUserDocExists()
+        && allowedUserDoc().data.permissions[key] == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && (request.auth.token.admin == true
+          || isAdminFromAllowedUsers()
+          || request.auth.token.email in [
+            "tazchikibadr@gmail.com",
+            "kebyassir@gmail.com"
+          ]);
+    }
+
+    function isAllowedUser() {
+      return isSignedIn()
+        && (isAdmin()
+          || allowedUserDocExists());
+    }
+
+    match /allowedUsers/{email} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.token.email == email);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /userAgreements/{email} {
+      allow read: if isAdmin() || (isAllowedUser() && request.auth.token.email == email);
+      allow create, update: if isAllowedUser() && request.auth.token.email == email;
+      allow delete: if false;
+    }
+
+    match /commands/{commandId} {
+      function canCreateCommand() {
+        let t = request.resource.data.type;
+        return isAdmin()
+          || ((t == "announcement" || t == "student_notification") && (hasPerm("announcements") || hasPerm("messaging")))
+          || ((t == "dm" || t == "bulk_dm") && hasPerm("messaging"))
+          || ((t == "add_student" || t == "remove_student" || t == "give_destiny" || t == "assign_accounts") && hasPerm("students"))
+          || ((t == "approve_submission" || t == "reject_submission" || t == "cancel_submission") && hasPerm("submissions"))
+          || (t == "toggle_system" && hasPerm("system"));
+      }
+
+      function canReadCommands() {
+        return isAdmin()
+          || hasPerm("students")
+          || hasPerm("submissions")
+          || hasPerm("announcements")
+          || hasPerm("messaging")
+          || hasPerm("projects")
+          || hasPerm("system")
+          || hasPerm("access");
+      }
+
+      allow create: if canCreateCommand();
+      allow read: if canReadCommands();
+      allow update, delete: if false;
+    }
+
+    match /students/{studentId} {
+      allow read: if isAllowedUser();
+      allow update: if (isSignedIn()
+        && allowedUserDocExists()
+        && allowedUserDoc().data.discordId == studentId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['githubUsername', 'itchUsername', 'updatedAt']))
+        || isAdmin()
+        || hasPerm("students");
+      allow create, delete: if isAdmin() || hasPerm("students");
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if isAllowedUser();
+      allow write: if false;
+    }
+
+    match /projects/{projectId} {
+      allow read: if isAllowedUser();
+      allow write: if isAdmin() || hasPerm("projects");
+    }
+
+    match /config/{configId} {
+      allow read: if isAllowedUser();
+      allow write: if isAdmin() || hasPerm("system");
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isAllowedUser();
+      allow create: if false;
+      allow update, delete: if isAdmin();
+    }
+
+    match /communityMessages/{messageId} {
+      function validMessage() {
+        return request.resource.data.keys().hasOnly(['text', 'authorEmail', 'authorName', 'createdAt', 'editedAt', 'channelId'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 600
+          && request.resource.data.authorEmail is string
+          && request.resource.data.authorEmail == request.auth.token.email
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() <= 64
+          && request.resource.data.createdAt is timestamp
+          && (!('channelId' in request.resource.data)
+            || (request.resource.data.channelId is string
+              && request.resource.data.channelId.size() > 0))
+          && (!('editedAt' in request.resource.data) || request.resource.data.editedAt is timestamp);
+      }
+
+      function validMessageUpdate() {
+        return validMessage()
+          && request.resource.data.authorEmail == resource.data.authorEmail
+          && request.resource.data.authorName == resource.data.authorName
+          && request.resource.data.createdAt == resource.data.createdAt
+          && ((('channelId' in request.resource.data) && request.resource.data.channelId == resource.data.channelId)
+            || (!('channelId' in request.resource.data) && !('channelId' in resource.data)))
+          && ('editedAt' in request.resource.data)
+          && request.resource.data.editedAt is timestamp;
+      }
+
+      allow read: if isAllowedUser();
+      allow create: if isAllowedUser() && validMessage();
+      allow update: if (isAllowedUser() && resource.data.authorEmail == request.auth.token.email && validMessageUpdate())
+        || (isAdmin() || hasPerm("messaging"));
+      allow delete: if (isAllowedUser() && resource.data.authorEmail == request.auth.token.email)
+        || (isAdmin() || hasPerm("messaging"));
+    }
+
+    match /communityChannels/{channelId} {
+      function validChannel() {
+        return request.resource.data.keys().hasOnly(['name', 'slug', 'order', 'createdAt', 'createdBy'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.name.size() <= 40
+          && request.resource.data.slug is string
+          && request.resource.data.slug.size() > 0
+          && request.resource.data.slug.size() <= 40
+          && (!('order' in request.resource.data) || request.resource.data.order is number)
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.createdBy is string;
+      }
+
+      function validChannelUpdate() {
+        return validChannel()
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.createdBy == resource.data.createdBy;
+      }
+
+      allow read: if isAllowedUser();
+      allow create: if (isAdmin() || hasPerm("messaging")) && validChannel();
+      allow update: if (isAdmin() || hasPerm("messaging")) && validChannelUpdate();
+      allow delete: if isAdmin() || hasPerm("messaging");
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

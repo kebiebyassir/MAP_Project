@@ -1,0 +1,697 @@
+/* Leaderboard Styles - Black Theme */
+
+.leaderboard-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.leaderboard-modal {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 40px;
+}
+
+.leaderboard-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.leaderboard-modal::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.leaderboard-modal::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.leaderboard-modal::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Header */
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #222;
+}
+
+.leaderboard-title-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.leaderboard-trophy {
+  color: #ffb700;
+  filter: drop-shadow(0 0 8px rgba(255, 183, 0, 0.3));
+}
+
+.leaderboard-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Filters */
+.leaderboard-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #00d9ff;
+  color: #00d9ff;
+}
+
+.filter-btn.active {
+  background: #00d9ff;
+  border-color: #00d9ff;
+  color: #0a0a0a;
+}
+
+/* Empty State */
+.leaderboard-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+}
+
+.leaderboard-empty p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
+}
+
+/* Table */
+.leaderboard-table {
+  margin-bottom: 24px;
+}
+
+.leaderboard-header-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 150px 150px 150px;
+  gap: 16px;
+  padding: 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.col-rank,
+.col-name,
+.col-points,
+.col-github,
+.col-itch {
+  display: flex;
+  align-items: center;
+}
+
+.col-name {
+  text-align: left;
+}
+
+.col-points {
+  justify-content: center;
+}
+
+.col-github,
+.col-itch {
+  justify-content: center;
+}
+
+/* Rows */
+.leaderboard-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.leaderboard-rows::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leaderboard-rows::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.leaderboard-rows::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 150px 150px 150px;
+  gap: 16px;
+  padding: 12px 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 4px;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.leaderboard-row:hover {
+  background: #1f1f1f;
+  border-color: #444;
+}
+
+/* Tier Colors */
+.leaderboard-row.tier-gold {
+  background: linear-gradient(90deg, rgba(255, 183, 0, 0.1) 0%, rgba(255, 183, 0, 0) 100%);
+  border-color: rgba(255, 183, 0, 0.3);
+}
+
+.leaderboard-row.tier-gold:hover {
+  background: linear-gradient(90deg, rgba(255, 183, 0, 0.15) 0%, rgba(255, 183, 0, 0) 100%);
+  border-color: rgba(255, 183, 0, 0.5);
+}
+
+.leaderboard-row.tier-silver {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, rgba(192, 192, 192, 0) 100%);
+  border-color: rgba(192, 192, 192, 0.3);
+}
+
+.leaderboard-row.tier-silver:hover {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.15) 0%, rgba(192, 192, 192, 0) 100%);
+  border-color: rgba(192, 192, 192, 0.5);
+}
+
+.leaderboard-row.tier-bronze {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1) 0%, rgba(205, 127, 50, 0) 100%);
+  border-color: rgba(205, 127, 50, 0.3);
+}
+
+.leaderboard-row.tier-bronze:hover {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.15) 0%, rgba(205, 127, 50, 0) 100%);
+  border-color: rgba(205, 127, 50, 0.5);
+}
+
+/* Rank */
+.tier-icon {
+  font-size: 1.4rem;
+  display: inline-block;
+}
+
+.rank-number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Name Column */
+.student-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.student-email {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 2px;
+}
+
+/* Points Column */
+.points-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #00d9ff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Link Badges */
+.link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 3px;
+  color: #00d9ff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+  cursor: pointer;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-badge:hover {
+  background: rgba(0, 217, 255, 0.1);
+  border-color: #00d9ff;
+  color: #00ffff;
+}
+
+.github-badge {
+  color: #00d9ff;
+}
+
+.itch-badge {
+  color: #ff6b9d;
+}
+
+.itch-badge:hover {
+  color: #ff8fb3;
+}
+
+.empty-cell {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.8rem;
+}
+
+/* Footer */
+.leaderboard-footer {
+  padding-top: 20px;
+  border-top: 1px solid #222;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+.leaderboard-footer strong {
+  color: #00d9ff;
+  font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .leaderboard-header-row,
+  .leaderboard-row {
+    grid-template-columns: 60px 1fr 130px 130px 130px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard-overlay {
+    padding: 12px;
+  }
+
+  .leaderboard-modal {
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 6px;
+    max-height: 95vh;
+  }
+
+  .leaderboard-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+
+  .leaderboard-title-section {
+    gap: 12px;
+  }
+
+  .leaderboard-trophy {
+    width: 20px;
+    height: 20px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .close-btn {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  .leaderboard-filters {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .filter-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    flex: 1;
+  }
+
+  .leaderboard-header-row,
+  .leaderboard-row {
+    grid-template-columns: 50px 1fr 100px 100px 100px;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .leaderboard-header-row {
+    font-size: 0.65rem;
+  }
+
+  .leaderboard-rows {
+    gap: 8px;
+    max-height: 500px;
+  }
+
+  .col-rank {
+    justify-content: center;
+  }
+
+  .col-name,
+  .col-points,
+  .col-github,
+  .col-itch {
+    font-size: 0.75rem;
+  }
+
+  .tier-icon {
+    font-size: 1.2rem;
+  }
+
+  .rank-number {
+    font-size: 0.7rem;
+  }
+
+  .student-name {
+    font-size: 0.9rem;
+  }
+
+  .student-email {
+    display: none;
+  }
+
+  .points-value {
+    font-size: 0.95rem;
+    gap: 4px;
+  }
+
+  .link-badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    max-width: 100px;
+  }
+
+  .leaderboard-footer {
+    font-size: 0.8rem;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 580px) {
+  .leaderboard-modal {
+    padding: 16px;
+  }
+
+  .leaderboard-title-section {
+    gap: 8px;
+  }
+
+  .leaderboard-trophy {
+    width: 18px;
+    height: 18px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 1.1rem;
+  }
+
+  .leaderboard-filters {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-btn {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .leaderboard-header-row,
+  .leaderboard-row {
+    grid-template-columns: 45px 1fr 85px 85px;
+    gap: 10px;
+    padding: 10px;
+    font-size: 0.7rem;
+  }
+
+  .col-itch {
+    display: none;
+  }
+
+  .leaderboard-rows {
+    gap: 6px;
+    max-height: 400px;
+    padding-right: 0;
+  }
+
+  .rank-number {
+    font-size: 0.65rem;
+  }
+
+  .student-name {
+    font-size: 0.85rem;
+  }
+
+  .points-value {
+    font-size: 0.9rem;
+    gap: 3px;
+  }
+
+  .points-value svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .link-badge {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    max-width: 90px;
+  }
+
+  .link-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .status-badge {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+
+  .empty-title {
+    font-size: 1.2rem;
+  }
+
+  .leaderboard-empty p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .leaderboard-overlay {
+    padding: 6px;
+  }
+
+  .leaderboard-modal {
+    padding: 12px;
+    border-radius: 4px;
+  }
+
+  .close-btn {
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+  }
+
+  .close-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .leaderboard-title-section {
+    gap: 6px;
+    width: 100%;
+  }
+
+  .leaderboard-trophy {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 0.95rem;
+  }
+
+  .leaderboard-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .leaderboard-filters {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .filter-btn {
+    padding: 6px;
+    font-size: 0.6rem;
+  }
+
+  .leaderboard-header-row,
+  .leaderboard-row {
+    grid-template-columns: 40px 1fr 60px;
+    gap: 8px;
+    padding: 8px;
+    font-size: 0.65rem;
+  }
+
+  .col-github,
+  .col-itch {
+    display: none;
+  }
+
+  .col-points {
+    justify-content: flex-end;
+  }
+
+  .leaderboard-rows {
+    gap: 4px;
+    max-height: 350px;
+  }
+
+  .tier-icon {
+    font-size: 1rem;
+  }
+
+  .rank-number {
+    font-size: 0.6rem;
+  }
+
+  .student-name {
+    font-size: 0.8rem;
+  }
+
+  .points-value {
+    font-size: 0.85rem;
+    gap: 2px;
+    justify-content: flex-end;
+  }
+
+  .points-value svg {
+    width: 10px;
+    height: 10px;
+    display: none;
+  }
+
+  .empty-title {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .leaderboard-empty p {
+    font-size: 0.8rem;
+  }
+
+  .leaderboard-empty {
+    padding: 40px 10px;
+  }
+
+  .leaderboard-footer {
+    font-size: 0.75rem;
+    padding-top: 12px;
+  }
+}

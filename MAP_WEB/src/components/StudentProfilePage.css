@@ -1,0 +1,1011 @@
+/* StudentProfilePage Styles - Black Theme */
+
+.profile-page-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.profile-page-modal {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 40px;
+}
+
+.profile-page-modal::-webkit-scrollbar {
+  width: 8px;
+}
+
+.profile-page-modal::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.profile-page-modal::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.profile-page-modal::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Profile Empty State */
+.profile-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+}
+
+.profile-empty p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Profile Header */
+.profile-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.profile-header-top h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.profile-header {
+  border-bottom: 1px solid #222;
+  padding-bottom: 24px;
+  margin-bottom: 30px;
+}
+
+.profile-name-section {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.profile-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-level-badge {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #00d9ff;
+  padding: 4px 12px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+.meta-divider {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Progress Section */
+.progress-section {
+  margin-bottom: 32px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.progress-value {
+  color: #00d9ff;
+  font-weight: 700;
+}
+
+.progress-bar {
+  height: 20px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d9ff, #0099cc);
+  transition: width 0.3s ease;
+}
+
+.progress-sub {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 4px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.kpi-icon {
+  color: #00d9ff;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.kpi-content {
+  flex: 1;
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.kpi-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 16px 0;
+  background: #1a1a1a;
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #333;
+  border-radius: 2px;
+}
+
+/* Latest Submission Section */
+.latest-section {
+  margin-bottom: 32px;
+}
+
+.submission-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.submission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.submission-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.submission-date {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 8px;
+}
+
+.submission-status {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-badge.tone-good {
+  background: rgba(0, 217, 51, 0.15);
+  color: #00d933;
+}
+
+.status-badge.tone-warn {
+  background: rgba(255, 183, 0, 0.15);
+  color: #ffb700;
+}
+
+.status-badge.tone-neutral {
+  background: rgba(100, 200, 255, 0.15);
+  color: #64c8ff;
+}
+
+/* Achievements Section */
+.achievements-section {
+  margin-bottom: 32px;
+}
+
+.achievements-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.achievement-item {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 16px;
+  border-radius: 4px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.achievement-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.achievement-icon.tone-good {
+  background: rgba(0, 217, 51, 0.15);
+  color: #00d933;
+}
+
+.achievement-icon.tone-warn {
+  background: rgba(255, 183, 0, 0.15);
+  color: #ffb700;
+}
+
+.achievement-icon.tone-neutral {
+  background: rgba(100, 200, 255, 0.15);
+  color: #64c8ff;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.achievement-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Account Info */
+.account-info {
+  margin-bottom: 32px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.account-item {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 16px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.account-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.account-value {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  word-break: break-word;
+}
+
+.account-value a {
+  color: #00d9ff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.account-value a:hover {
+  color: #00ffff;
+  text-decoration: underline;
+}
+
+.account-value.green {
+  color: #00d933;
+}
+
+/* Submissions Section */
+.submissions-section {
+  margin-bottom: 0;
+}
+
+.submissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submission-item {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 16px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.submission-item-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.submission-item-info p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+}
+
+/* Account Info Header */
+.account-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a1a1a;
+  border: 1px solid #00d9ff;
+  color: #00d9ff;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-btn:hover {
+  background: rgba(0, 217, 255, 0.1);
+  color: #00ffff;
+}
+
+.edit-btn:active {
+  transform: scale(0.95);
+}
+
+/* Edit Form Styles */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit-error {
+  background: rgba(255, 68, 68, 0.15);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  color: #ff4444;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.form-input {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #00d9ff;
+  box-shadow: 0 0 0 2px rgba(0, 217, 255, 0.1);
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-save,
+.btn-cancel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-save {
+  background: #00d9ff;
+  color: #0a0a0a;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: #00ffff;
+  box-shadow: 0 0 12px rgba(0, 217, 255, 0.3);
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: #222;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-page-overlay {
+    padding: 12px;
+  }
+
+  .profile-page-modal {
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 6px;
+    max-height: 95vh;
+  }
+
+  .close-btn {
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+
+  .profile-header-top {
+    margin-bottom: 20px;
+  }
+
+  .profile-header-top h1 {
+    font-size: 1.3rem;
+  }
+
+  .profile-title {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  .profile-level-badge {
+    font-size: 0.65rem;
+    padding: 3px 8px;
+  }
+
+  .profile-header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .profile-meta {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+
+  .meta-divider {
+    display: none;
+  }
+
+  .progress-section {
+    margin-bottom: 20px;
+  }
+
+  .progress-label {
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+  }
+
+  .progress-value {
+    font-size: 0.8rem;
+  }
+
+  .progress-bar {
+    height: 16px;
+    margin-bottom: 6px;
+  }
+
+  .progress-sub {
+    font-size: 0.7rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .kpi-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .kpi-value {
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+  }
+
+  .kpi-label {
+    font-size: 0.65rem;
+  }
+
+  .section-title {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+  }
+
+  .latest-section {
+    margin-bottom: 20px;
+  }
+
+  .submission-card {
+    padding: 14px;
+  }
+
+  .submission-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .submission-header h3 {
+    font-size: 0.9rem;
+  }
+
+  .submission-date {
+    font-size: 0.75rem;
+  }
+
+  .submission-status {
+    font-size: 0.75rem;
+  }
+
+  .achievements-section {
+    margin-bottom: 20px;
+  }
+
+  .achievement-item {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .achievement-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .achievement-title {
+    font-size: 0.8rem;
+  }
+
+  .achievement-desc {
+    font-size: 0.7rem;
+  }
+
+  .account-info {
+    margin-bottom: 20px;
+  }
+
+  .account-info-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .edit-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .account-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .account-item {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .account-label {
+    font-size: 0.65rem;
+  }
+
+  .account-value {
+    font-size: 0.85rem;
+  }
+
+  .edit-form {
+    gap: 12px;
+  }
+
+  .form-group {
+    gap: 6px;
+  }
+
+  .form-label {
+    font-size: 0.65rem;
+  }
+
+  .form-input {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+
+  .submissions-section {
+    margin-bottom: 0;
+  }
+
+  .submissions-list {
+    gap: 10px;
+    max-height: 400px;
+  }
+
+  .submission-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .submission-item-info h3 {
+    font-size: 0.85rem;
+  }
+
+  .submission-item-info p {
+    font-size: 0.7rem;
+  }
+
+  .status-badge {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-page-overlay {
+    padding: 8px;
+  }
+
+  .profile-page-modal {
+    padding: 16px;
+    border-radius: 4px;
+  }
+
+  .close-btn {
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .close-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .profile-header-top h1 {
+    font-size: 1rem;
+  }
+
+  .profile-title {
+    font-size: 1.1rem;
+  }
+
+  .profile-name-section {
+    gap: 8px;
+  }
+
+  .profile-level-badge {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+  }
+
+  .profile-header {
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+
+  .profile-meta {
+    font-size: 0.7rem;
+    gap: 2px;
+  }
+
+  .progress-section {
+    margin-bottom: 16px;
+  }
+
+  .progress-label {
+    font-size: 0.7rem;
+  }
+
+  .progress-bar {
+    height: 12px;
+  }
+
+  .progress-sub {
+    font-size: 0.65rem;
+  }
+
+  .kpi-grid {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .kpi-icon {
+    min-width: 14px;
+  }
+
+  .kpi-value {
+    font-size: 1.1rem;
+  }
+
+  .kpi-label {
+    font-size: 0.6rem;
+  }
+
+  .section-title {
+    font-size: 0.65rem;
+    padding: 4px 8px;
+    margin-bottom: 10px;
+  }
+
+  .latest-section,
+  .achievements-section,
+  .account-info {
+    margin-bottom: 16px;
+  }
+
+  .submission-card,
+  .achievement-item,
+  .account-item {
+    padding: 10px;
+  }
+
+  .achievement-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .achievement-title {
+    font-size: 0.75rem;
+  }
+
+  .achievement-desc {
+    font-size: 0.65rem;
+  }
+
+  .account-info-header {
+    gap: 10px;
+  }
+
+  .account-label {
+    font-size: 0.6rem;
+  }
+
+  .account-value {
+    font-size: 0.8rem;
+  }
+
+  .form-input {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+
+  .edit-error {
+    padding: 8px;
+    font-size: 0.75rem;
+  }
+
+  .submission-item {
+    padding: 10px;
+  }
+
+  .submission-item-info h3 {
+    font-size: 0.8rem;
+  }
+
+  .submission-item-info p {
+    font-size: 0.65rem;
+  }
+
+  .link-badge {
+    font-size: 0.65rem;
+    padding: 4px 6px;
+  }
+}
